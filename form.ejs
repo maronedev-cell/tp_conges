@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= demande ? 'Modifier' : 'Nouvelle' %> Demande</title>
+    <!-- Bootstrap pour le design -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><%= demande ? 'Modifier la demande' : 'Nouvelle demande de congé' %></h3>
+                </div>
+                <div class="card-body">
+                    
+                    <!-- Affichage des erreurs de validation -->
+                    <% if (errors && errors.length > 0) { %>
+                        <div class="alert alert-danger">
+                            <ul class="mb-0">
+                                <% errors.forEach(function(error) { %>
+                                    <li><%= error %></li>
+                                <% }); %>
+                            </ul>
+                        </div>
+                    <% } %>
+
+                    <form action="<%= demande && demande.id ? '/conges/' + demande.id : '/conges' %>" method="POST">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Code Employé</label>
+                                <input type="text" name="employee_code" class="form-control" 
+                                       value="<%= demande ? demande.employee_code : '' %>" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Nom Complet</label>
+                                <input type="text" name="employee_name" class="form-control" 
+                                       value="<%= demande ? demande.employee_name : '' %>" required>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Date de début</label>
+                                <input type="date" name="start_date" class="form-control" 
+                                       value="<%= demande ? demande.start_date : '' %>" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Date de fin</label>
+                                <input type="date" name="end_date" class="form-control" 
+                                       value="<%= demande ? demande.end_date : '' %>" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Motif du congé</label>
+                            <textarea name="motif" class="form-control" rows="3" required><%= demande ? demande.motif : '' %></textarea>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/conges" class="btn btn-secondary">Retour à la liste</a>
+                            <button type="submit" class="btn btn-success">
+                                <%= demande ? 'Mettre à jour' : 'Soumettre la demande' %>
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

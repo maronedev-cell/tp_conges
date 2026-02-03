@@ -1,0 +1,48 @@
+<!-- views/form.ejs -->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title><%= demande ? 'Modifier' : 'Nouvelle' %> Demande de Congés</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net">
+</head>
+<body class="container mt-5">
+
+    <h2><%= demande ? 'Modifier la demande' : 'Nouvelle demande de congés' %></h2>
+
+    <form action="<%= demande ? '/conges/' + demande.id : '/conges' %>" method="POST" class="card p-4 shadow-sm">
+        
+        <div class="mb-3">
+             <label class="form-label">Code Employé</label>
+            <input type="text" name="employee_code" class="form-control" value="<%= demande ? demande.employee_code : '' %>" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Nom de l'employé</label>
+            <input type="text" name="employee_name" class="form-control" value="<%= demande ? demande.employee_name : '' %>" required>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Date de début</label>
+                <input type="date" name="start_date" class="form-control" value="<%= demande ? demande.start_date : '' %>" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Date de fin</label>
+                <input type="date" name="end_date" class="form-control" value="<%= demande ? demande.end_date : '' %>" required>
+            </div>
+            </div>
+
+        <div class="mb-3">
+            <label class="form-label">Motif</label>
+            <textarea name="motif" class="form-control" rows="3"><%= demande ? demande.motif : '' %></textarea>
+        </div>
+
+        <div class="mt-3">
+            <button type="submit" class="btn btn-primary">Enregistrer</button>
+            <a href="/conges" class="btn btn-secondary">Annuler</a>
+        </div>
+    </form>
+
+</body>
+</html>
